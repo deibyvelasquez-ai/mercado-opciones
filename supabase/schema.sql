@@ -47,6 +47,27 @@ create policy "Users can insert own profile"
   on public.profiles for insert
   with check (auth.uid() = id);
 
+-- Prevent non-admins from escalating their own role or plan
+create or replace function public.protect_profile_privileges()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if auth.uid() is not null and public.current_user_role() is distinct from 'admin' then
+    new.role := old.role;
+    new.plan := old.plan;
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists trg_protect_profile_privileges on public.profiles;
+create trigger trg_protect_profile_privileges
+  before update on public.profiles
+  for each row execute function public.protect_profile_privileges();
+
 -- Trigger to auto-create profile on sign up
 create or replace function public.handle_new_user()
 returns trigger
