@@ -1,0 +1,17 @@
+{
+  "name": "Options Academy — Learn. Practice. Master.",
+  "short_name": "Options Academy",
+  "description": "Plataforma educativa bilingüe (ES/EN) para comprender el mercado de opciones, simular operaciones sin riesgo y analizar estrategias.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0B1221",
+  "theme_color": "#0B1221",
+  "icons": [
+    {
+      "src": "./assets/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
